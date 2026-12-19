@@ -1,64 +1,101 @@
-# GenDisc · Proposed ICLR 2027 workshop
+# GenDisc · ICLR 2027 workshop
 
-Website for **GenDisc: Principles of Generative Discovery in the Sciences**.
-The workshop is proposed for ICLR 2027 and has not yet been accepted.
+Website for **GenDisc: Principles of Generative Discovery in the Sciences**, the
+inaugural edition of the GenDisc workshop series.
 
-GenDisc aims to establish shared foundations for generative discovery, turning
-insights from diverse experimental sciences into general principles for objectives,
-algorithms, and validation.
-
-## Website files
-
-- `index.html`: workshop scope, draft call for papers, speakers, panel,
-  organisers, dates, and programme.
-- `styles.css`: layout, colours, typography, and mobile styles.
-- `assets/`: discovery illustration and favicon (editable SVGs).
-- `assets/people/`: public profile portraits, with their original image and page
-  URLs recorded in `sources.json`. Each name and portrait links to that person's
-  personal or lab website. Circular crops are applied in CSS.
-- `.nojekyll`: tells GitHub Pages to serve the static files directly.
-
-No build tools, packages, analytics, or external fonts are required.
-The website works without JavaScript.
+San Francisco, California · April 29 or 30, 2027 (exact day TBC).
 
 ## Preview locally
-
-Open `index.html` in a browser, or run:
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Then visit <http://localhost:8000>.
+Visit <http://localhost:8000>. This serves files only on your computer. Editing
+these files does not update the public website; that requires a separate push and
+GitHub Pages deployment. Pushing to `main` publishes the site through the
+repository’s existing GitHub Pages configuration.
 
-## Publish on GitHub Pages
+## Shared links
 
-1. Commit the website files and push them to `main`.
-2. Open [Settings → Pages](https://github.com/gendisc-workshop/gendisc-workshop.github.io/settings/pages).
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Choose **main** and **/ (root)**, then click **Save**.
-5. Check the repository's [Actions](https://github.com/gendisc-workshop/gendisc-workshop.github.io/actions)
-   for the Pages deployment, then visit <https://gendisc-workshop.github.io/>.
+Edit **`site-config.js`**:
 
-Publishing can take up to 10 minutes. Later commits pushed to `main` automatically
-update the website. See [GitHub's publishing documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+- `slackInviteUrl`: the single source for both “Join the community” buttons.
+  Replace this value when renewing the invitation.
+- `openReviewSubmissionUrl`: leave empty until the workshop submission portal is
+  ready. Adding its HTTPS URL automatically displays the prominent submission
+  button and replaces the “Submission link coming soon” message.
 
-## Update the content
+`site.js` applies these settings. There is no build step or runtime dependency.
+With JavaScript disabled, all content and navigation remain available; the hero
+community button reaches the Community section and its invitation button opens
+an email request instead. The workshop email is `gendisc.workshop@gmail.com`.
 
-Edit `index.html` locally or with GitHub's file editor and commit to `main`.
-Section IDs: `about`, `participate` (draft call for papers), `speakers`, `panel`,
-`programme`, `organisers`, and `contact`. The `themes` anchor points to the
-topics of interest within the call for papers.
+## Content and assets
 
-Content follows `GenDisc_Proposal_ICLR_2027.pdf`, preserving its scope qualifiers
-and illustrative open problems. Speaker confirmations and methodology
-labels follow the proposal; affiliations include the organisers’ requested updates.
-The source PDF is not needed to serve the website and is not linked from the page.
+- `index.html`: metadata, workshop scope, dates, speakers, CFP, panel, programme,
+  organisers, community, and contact. Section IDs are `dates`, `about`, `speakers`,
+  `participate`, `themes`, `panel`, `programme`, `organisers`, `community`, `contact`.
+- `styles.css`: existing green/cream palette and serif typography, responsive
+  layouts, accessible focus states, reduced-motion and print styles.
+- `assets/discovery.svg`: original main illustration, unchanged.
+- `assets/favicon.svg`: existing GenDisc mark; PNG and Apple touch fallbacks are
+  included alongside it.
+- `assets/social-preview.png`: 1200 × 630 social card for Open Graph and X.
+  View at <http://localhost:8000/assets/social-preview.png>.
+- `assets/people/sources.json`: portrait provenance and profile check dates.
+- `tools/render_social_assets.py`: optional asset export script (Pillow and macOS
+  Arial/Georgia fonts required). It is not needed to serve the site.
+- `.nojekyll`: GitHub Pages serves the static site directly.
 
-Keep the acceptance-pending banner, metadata, footer, and provisional wording until
-the workshop decision is known. Following acceptance, update the workshop date,
-venue, time zone, submission requirements, deadlines, and OpenReview link together.
-Add the public contact email to the `contact` section when selected.
+The canonical URL and social image metadata reference the public website.
+Social platforms may cache older previews after publication; localhost cannot
+be crawled by their preview services.
 
-Co-organisers can maintain the site with repository **Write** access; organisation
-ownership can remain with the current owner.
+## Upcoming content updates
+
+1. Add the workshop OpenReview submission URL when it is ready.
+2. Replace the two possible workshop dates with the assigned day once confirmed;
+   update the hero, dates, metadata and social asset together.
+3. Confirm the workshop room and final programme. Timings are currently labelled
+   tentative and shown in San Francisco local time (PDT, UTC−7).
+4. If a GenDisc-specific template becomes available, replace both template links.
+   The current links point directly to the verified official ICLR 2027 ZIP.
+
+## Editorial and source notes · 19 December 2026
+
+The scientific scope, illustrative open questions, CFP themes, model families,
+exclusions, speaker expertise labels, and main illustration are retained. The
+full/short/tiny limits remain 9/4/2 pages and the workshop remains non-archival.
+AI-use disclosure requirements now link to the official ICLR 2027 policy; the
+human-authorship rule is stated for all formats.
+
+Reference checks used:
+
+- [ICLR 2027 author guidelines](https://iclr.cc/Conferences/2027/AuthorGuidelines)
+  for the official template, anonymisation guidance, and AI disclosure exemption.
+- [ICLR 2027 AI policy for authors](https://iclr.cc/Conferences/2027/AIPolicyForAuthors)
+  for disclosure and author responsibility.
+- [Agents in the Wild at ICLR 2026](https://agentwild-workshop.github.io/)
+  and [Interpretability for Discovery at NeurIPS 2026](https://interpretability4discovery.github.io/cfp.html)
+  for clear submission instructions and early date placement.
+
+All 15 personal/lab profile URLs and cited portrait URLs returned HTTP 200.
+Fourteen portrait files match the cited source byte-for-byte. Marta's image has
+the same dimensions and only a small pixel-level encoding difference; the
+existing portrait is retained. Andrew Gordon Wilson's links use the current
+`courant.nyu.edu` destination of the original `cims.nyu.edu` redirects.
+
+Affiliations were checked against the linked personal or institutional pages.
+Marta's Mila directory still lists Université de Montréal; newer public posts
+report Matterstack. Per the organiser's instruction, her card now lists
+**Matterstack · Mila · Université de Montréal**. Other listed affiliations remain
+unchanged. HTTP availability alone does not guarantee every profile is current.
+
+Local validation passed in an isolated headless WebKit renderer at 320, 360, 390,
+600, 768, 820, 1024 and 1280 px: no document overflow, valid navigation targets,
+working anchor clicks, image decoding, the tentative schedule, shared Slack links,
+and both empty/configured OpenReview states. Content and email fallbacks were
+also checked with JavaScript disabled. No JavaScript errors were reported.
+The supplied Slack invitation returned HTTP 403 to automated fetching, so its
+acceptance/expiry state needs a manual check; both buttons use the supplied URL.

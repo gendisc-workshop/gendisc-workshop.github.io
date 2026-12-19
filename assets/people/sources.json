@@ -6,7 +6,9 @@
     "image_url": "https://cs.stanford.edu/~ermon/IMG_8217_s_1.jpg",
     "retrieved_on": "2026-10-09",
     "bytes": 267109,
-    "source_page_url": "https://cs.stanford.edu/~ermon/"
+    "source_page_url": "https://cs.stanford.edu/~ermon/",
+    "profile_checked_on": "2026-12-19",
+    "portrait_checked_on": "2026-12-19"
   },
   {
     "name": "Nataša Tagasovska",
@@ -15,7 +17,9 @@
     "image_url": "https://www.gene.com/assets/content/scientist_profile/NLRaUvnmQnyyU8ZFYMOhLtn1IAiPalwyoNSZeAsD.jpg",
     "retrieved_on": "2026-10-09",
     "bytes": 13457,
-    "source_page_url": "https://www.gene.com/scientists/our-scientists/natasa-tagasovska"
+    "source_page_url": "https://www.gene.com/scientists/our-scientists/natasa-tagasovska",
+    "profile_checked_on": "2026-12-19",
+    "portrait_checked_on": "2026-12-19"
   },
   {
     "name": "Yilun Du",
@@ -24,7 +28,9 @@
     "image_url": "https://yilundu.github.io/images/yilun8_avatar.jpg",
     "retrieved_on": "2026-10-09",
     "bytes": 24312,
-    "source_page_url": "https://yilundu.github.io/"
+    "source_page_url": "https://yilundu.github.io/",
+    "profile_checked_on": "2026-12-19",
+    "portrait_checked_on": "2026-12-19"
   },
   {
     "name": "Pranam Chatterjee",
@@ -33,7 +39,9 @@
     "image_url": "https://static.wixstatic.com/media/e77831_6f6bce0cf8404a8cab2b73051136c07e~mv2.jpeg/v1/crop/x_179,y_112,w_1008,h_1007/fill/w_360,h_360,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/pranam_headshot_2025.jpeg",
     "retrieved_on": "2026-10-09",
     "bytes": 41297,
-    "source_page_url": "https://www.chatterjeelab.com/"
+    "source_page_url": "https://www.chatterjeelab.com/",
+    "profile_checked_on": "2026-12-19",
+    "portrait_checked_on": "2026-12-19"
   },
   {
     "name": "Aditi Krishnapriyan",
@@ -42,16 +50,20 @@
     "image_url": "https://chemistry.berkeley.edu/sites/default/files/styles/openberkeley_brand_widgets_rectangle/public/aditi-krishnapriyan-768x512.jpg?itok=Y8wYXcjM&timestamp=1661531816",
     "retrieved_on": "2026-10-09",
     "bytes": 56385,
-    "source_page_url": "https://chemistry.berkeley.edu/people/aditi-krishnapriyan"
+    "source_page_url": "https://chemistry.berkeley.edu/people/aditi-krishnapriyan",
+    "profile_checked_on": "2026-12-19",
+    "portrait_checked_on": "2026-12-19"
   },
   {
     "name": "Andrew Gordon Wilson",
     "file": "assets/people/andrew-gordon-wilson.jpg",
-    "profile_url": "https://cims.nyu.edu/~andrewgw/",
+    "profile_url": "https://courant.nyu.edu/~andrewgw/",
     "image_url": "https://cims.nyu.edu/~andrewgw/bio/andrewheadshotnew.jpeg",
     "retrieved_on": "2026-10-09",
     "bytes": 299789,
-    "source_page_url": "https://cims.nyu.edu/~andrewgw/bio/"
+    "source_page_url": "https://cims.nyu.edu/~andrewgw/bio/",
+    "profile_checked_on": "2026-12-19",
+    "portrait_checked_on": "2026-12-19"
   },
   {
     "name": "Marta Skreta",
@@ -60,7 +72,10 @@
     "image_url": "https://mila.quebec/sites/default/files/styles/member_full/public/member/11420/portrait-of-marta-skreta.jpeg.webp?itok=sOrf9l3s",
     "retrieved_on": "2026-10-10",
     "bytes": 22408,
-    "source_page_url": "https://mila.quebec/en/directory/marta-skreta"
+    "source_page_url": "https://mila.quebec/en/directory/marta-skreta",
+    "profile_checked_on": "2026-12-19",
+    "portrait_checked_on": "2026-12-19",
+    "affiliation_note": "Matterstack · Mila · Université de Montréal, as requested by the organiser on 2026-12-19. Existing portrait retained."
   },
   {
     "name": "Riccardo De Santi",
@@ -69,7 +84,9 @@
     "image_url": "https://www.riccardodesanti.com/assets/img/desanti_riccardo.jpg?6b95bbdb102069b97c6e1c7a98a492ca",
     "retrieved_on": "2026-10-09",
     "bytes": 607062,
-    "source_page_url": "https://www.riccardodesanti.com/"
+    "source_page_url": "https://www.riccardodesanti.com/",
+    "profile_checked_on": "2026-12-19",
+    "portrait_checked_on": "2026-12-19"
   },
   {
     "name": "Giannis Daras",
@@ -78,7 +95,9 @@
     "image_url": "https://mitsloan.mit.edu/sites/default/files/styles/profile_detail_headshot/public/profile-images/2026/10/08/profile-image-254396.png.webp?h=b044a8f9&itok=dWbxKfWQ",
     "retrieved_on": "2026-10-09",
     "bytes": 10322,
-    "source_page_url": "https://mitsloan.mit.edu/faculty/directory/giannis-daras"
+    "source_page_url": "https://mitsloan.mit.edu/faculty/directory/giannis-daras",
+    "profile_checked_on": "2026-12-19",
+    "portrait_checked_on": "2026-12-19"
   },
   {
     "name": "Yucen Lily Li",
@@ -87,7 +106,9 @@
     "image_url": "https://yucenli.github.io/images/head.jpeg",
     "retrieved_on": "2026-10-09",
     "bytes": 153640,
-    "source_page_url": "https://yucenli.github.io/"
+    "source_page_url": "https://yucenli.github.io/",
+    "profile_checked_on": "2026-12-19",
+    "portrait_checked_on": "2026-12-19"
   },
   {
     "name": "Charlotte Bunne",
@@ -96,7 +117,9 @@
     "image_url": "https://aimm.epfl.ch/wp-content/uploads/2024/11/%E2%AD%90-Charlotte-Bunne-IMG_9905-300x300.jpg",
     "retrieved_on": "2026-10-09",
     "bytes": 15259,
-    "source_page_url": "https://aimm.epfl.ch/group/"
+    "source_page_url": "https://aimm.epfl.ch/group/",
+    "profile_checked_on": "2026-12-19",
+    "portrait_checked_on": "2026-12-19"
   },
   {
     "name": "Gabriele Corso",
@@ -105,7 +128,9 @@
     "image_url": "https://gcorso.github.io/assets/profile-pics/prof_image.jpg",
     "retrieved_on": "2026-10-09",
     "bytes": 202897,
-    "source_page_url": "https://gcorso.github.io/"
+    "source_page_url": "https://gcorso.github.io/",
+    "profile_checked_on": "2026-12-19",
+    "portrait_checked_on": "2026-12-19"
   },
   {
     "name": "Rose Yu",
@@ -114,7 +139,9 @@
     "image_url": "https://roseyu.com/images/profile.jpg",
     "retrieved_on": "2026-10-09",
     "bytes": 118328,
-    "source_page_url": "https://roseyu.com/"
+    "source_page_url": "https://roseyu.com/",
+    "profile_checked_on": "2026-12-19",
+    "portrait_checked_on": "2026-12-19"
   },
   {
     "name": "Yisong Yue",
@@ -123,7 +150,9 @@
     "image_url": "https://www.yisongyue.com/images/yue_headshot.jpg",
     "retrieved_on": "2026-10-09",
     "bytes": 194725,
-    "source_page_url": "https://www.yisongyue.com/"
+    "source_page_url": "https://www.yisongyue.com/",
+    "profile_checked_on": "2026-12-19",
+    "portrait_checked_on": "2026-12-19"
   },
   {
     "name": "Andreas Krause",
@@ -132,6 +161,8 @@
     "image_url": "https://las.inf.ethz.ch/wp-content/uploads/2025/07/Andreas-Krause-2025-web.jpg",
     "retrieved_on": "2026-10-09",
     "bytes": 28577,
-    "source_page_url": "https://las.inf.ethz.ch/krausea"
+    "source_page_url": "https://las.inf.ethz.ch/krausea",
+    "profile_checked_on": "2026-12-19",
+    "portrait_checked_on": "2026-12-19"
   }
 ]
