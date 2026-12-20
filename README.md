@@ -1,9 +1,9 @@
 # GenDisc · ICLR 2027 workshop
 
-Website for **GenDisc: Principles of Generative Discovery in the Sciences**, the
-inaugural edition of the GenDisc workshop series.
+Website for **GenDisc: Principles of Generative Discovery in the Sciences**,
+an ongoing research community and workshop series.
 
-San Francisco, California · April 29 or 30, 2027 (exact day TBC).
+ICLR 2027 · San Francisco, California · April 29 or 30, 2027.
 
 ## Preview locally
 
@@ -36,13 +36,21 @@ an email request instead. The workshop email is `gendisc.workshop@gmail.com`.
 - `index.html`: metadata, workshop scope, dates, speakers, CFP, panel, programme,
   organisers, community, and contact. Section IDs are `dates`, `about`, `speakers`,
   `participate`, `themes`, `panel`, `programme`, `organisers`, `community`, `contact`.
-- `styles.css`: existing green/cream palette and serif typography, responsive
-  layouts, accessible focus states, reduced-motion and print styles.
-- `assets/discovery.svg`: original main illustration, unchanged.
-- `assets/favicon.svg`: existing GenDisc mark; PNG and Apple touch fallbacks are
-  included alongside it.
-- `assets/social-preview.png`: 1200 × 630 social card for Open Graph and X.
-  View at <http://localhost:8000/assets/social-preview.png>.
+- `styles.css`: base layout, accessible focus states, and print styles.
+- `styles-oxford.css`: Oxford blue, violet, and porcelain visual identity,
+  responsive editorial layout, and locally hosted Inter/Newsreader fonts.
+- `styles-title.css`: Source Serif 4 hero title typography.
+- `assets/oxford/discovery-aligned.svg`: labelled static hero illustration and
+  fallback, with the density peak aligned to the known-data cloud.
+- `discovery-field.js`: six-level density landscape and coherent deformation.
+- `discovery-landscape.js` and `.css`: larger animated composition, flowing
+  discovery routes, and direct manipulation. Dragging a candidate pulls its region
+  and arrow together; release returns it home. There are no captions or controls.
+- `assets/oxford/favicon.svg`: recoloured original GenDisc mark, with PNG and
+  Apple touch fallbacks alongside it.
+- `assets/oxford/social-preview.png`: 1200 × 630 social card for Open Graph and X.
+  View at <http://localhost:8000/assets/oxford/social-preview.png>.
+- `assets/fonts/`: local font files and their open-font licences.
 - `assets/people/sources.json`: portrait provenance and profile check dates.
 - `tools/render_social_assets.py`: optional asset export script (Pillow and macOS
   Arial/Georgia fonts required). It is not needed to serve the site.
@@ -51,6 +59,15 @@ an email request instead. The workshop email is `gendisc.workshop@gmail.com`.
 The canonical URL and social image metadata reference the public website.
 Social platforms may cache older previews after publication; localhost cannot
 be crawled by their preview services.
+
+The hero is a conceptual illustration, not a scientific simulation. The data
+basin remains anchored as the surrounding field moves. Candidate hit areas are
+48 × 48 pixels and support keyboard input. Reduced-motion visitors receive a still
+figure with direct manipulation; offscreen and hidden-page animations stop.
+Without JavaScript, on failed loading, or when printing, the static SVG remains.
+
+Local design comparisons and rollback snapshots live in `.local-preview/`, which
+is excluded from Git. The earlier published design is also retained in Git history.
 
 ## Upcoming content updates
 
@@ -62,7 +79,10 @@ be crawled by their preview services.
 4. If a GenDisc-specific template becomes available, replace both template links.
    The current links point directly to the verified official ICLR 2027 ZIP.
 
-## Editorial and source notes · 19 December 2026
+## Historical launch checks · 19 December 2026
+
+These notes record the original launch checks, before the subsequent Oxford theme,
+shortened copy, research biographies, and living-landscape update.
 
 The scientific scope, illustrative open questions, CFP themes, model families,
 exclusions, speaker expertise labels, and main illustration are retained. The

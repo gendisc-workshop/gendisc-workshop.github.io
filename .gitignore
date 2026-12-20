@@ -1,1 +1,4 @@
 .DS_Store
+
+# Local design comparison and preserved published baseline
+.local-preview/

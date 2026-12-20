@@ -1,0 +1,45 @@
+/* The illustration is part of the hero composition, without a demonstration UI. */
+.hero:has(.discovery-interactive) { overflow: hidden; isolation: isolate; }
+.hero:has(.discovery-interactive) .hero-grid { position: relative; }
+.hero-figure.discovery-interactive { width: calc(100% + 125px); margin-left: -125px; }
+.discovery-scene { position: relative; width: 100%; aspect-ratio: 760 / 620; isolation: isolate; }
+.discovery-svg { display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none; user-select: none; -webkit-user-select: none; }
+.discovery-fallback[hidden] { display: none !important; }
+.discovery-target {
+  position: absolute; z-index: 2; display: block;
+  width: 48px; height: 48px; min-width: 48px; min-height: 48px;
+  margin: 0; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; box-shadow: none;
+  transform: translate(-50%, -50%); cursor: grab; touch-action: none;
+  -webkit-appearance: none; appearance: none; -webkit-tap-highlight-color: transparent;
+}
+.discovery-target:focus-visible { outline-offset: 3px; }
+.discovery-target:focus:not(:focus-visible) { outline: none; }
+.is-dragging .discovery-target { cursor: grabbing; }
+.discovery-candidate-ring { fill: var(--paper); stroke: var(--periwinkle); stroke-width: 1.5; transition: r 160ms ease, stroke 160ms ease; }
+.discovery-candidate-ring.is-engaged { stroke: var(--violet); }
+.discovery-candidate-core { fill: var(--violet); }
+.discovery-bead { fill: var(--violet); stroke: var(--paper); stroke-width: 1.3; }
+.discovery-feedback { opacity: .65; }
+.discovery-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+@media (min-width: 1001px) {
+  .hero:has(.discovery-interactive) .hero-grid { padding-block: 22px 26px; }
+}
+@media (max-width: 1190px) and (min-width: 1001px) {
+  .hero-figure.discovery-interactive { width: calc(100% + 84px); margin-left: -84px; }
+}
+@media (max-width: 1000px) {
+  .hero-figure.discovery-interactive { width: min(100%, 740px); margin: 12px 0 0; }
+  .discovery-atmosphere { opacity: .5; }
+}
+@media (max-width: 600px) {
+  .hero-figure.discovery-interactive { width: calc(100% + 24px); max-width: none; margin: 12px -12px 0; }
+  .discovery-atmosphere { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .discovery-candidate-ring { transition: none; } }
+@media print {
+  .hero-figure.discovery-interactive { display: block; width: min(100%, 120mm); max-width: 120mm; margin: 12pt auto 0; break-inside: avoid; }
+  .discovery-scene { aspect-ratio: auto; height: auto; }
+  .discovery-svg, .discovery-target { display: none !important; }
+  .discovery-fallback[hidden] { display: block !important; width: 100%; height: auto; }
+}
