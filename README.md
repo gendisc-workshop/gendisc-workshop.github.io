@@ -40,12 +40,18 @@ an email request instead. The workshop email is `gendisc.workshop@gmail.com`.
 - `styles-oxford.css`: Oxford blue, violet, and porcelain visual identity,
   responsive editorial layout, and locally hosted Inter/Newsreader fonts.
 - `styles-title.css`: Source Serif 4 hero title typography.
-- `assets/oxford/discovery-aligned.svg`: labelled static hero illustration and
-  fallback, with the density peak aligned to the known-data cloud.
-- `discovery-field.js`: six-level density landscape and coherent deformation.
-- `discovery-landscape.js` and `.css`: larger animated composition, flowing
-  discovery routes, and direct manipulation. Dragging a candidate pulls its region
-  and arrow together; release returns it home. There are no captions or controls.
+- `styles-refinement.css` and `site-refinement.js`: shared section alignment,
+  Oxford dates, topic panels, responsive navigation, and restrained page motion.
+- `assets/oxford/discovery-study.svg`: labelled static hero and print fallback.
+  `discovery-aligned.svg` supplies the canonical geometry for the live figure.
+- `discovery-field.js`: five-level, borderless density landscape and coherent
+  deformation, with its peak aligned to the fixed known-data cloud.
+- `discovery-backdrop.js`: one enclosing ice-blue surface with a contour-following
+  right edge and a pale extension behind the heading.
+- `discovery-landscape.js` and `.css`: animated composition and direct manipulation.
+  Dragging a candidate pulls its region and marker; release returns it home.
+  The outward violet arrows are omitted. The feedback loop has a fixed solid
+  ending and stationary dashes. There are no captions or playback controls.
 - `assets/oxford/favicon.svg`: recoloured original GenDisc mark, with PNG and
   Apple touch fallbacks alongside it.
 - `assets/oxford/social-preview.png`: 1200 × 630 social card for Open Graph and X.

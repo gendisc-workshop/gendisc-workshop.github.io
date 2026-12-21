@@ -3,7 +3,7 @@
   'use strict';
   const figure = document.querySelector('.hero-figure');
   const fallback = figure?.querySelector('img');
-  if (!figure || !fallback || !window.GenDiscField) return;
+  if (!figure || !fallback || !window.GenDiscField || !window.GenDiscBackdrop) return;
   const NS = 'http://www.w3.org/2000/svg', W = 760, H = 620;
   const anchors = [{ x: 463, y: 130 }, { x: 648, y: 244 }, { x: 580, y: 454 }];
   const names = ['Upper discovery region', 'Right discovery region', 'Lower discovery region'];
@@ -12,9 +12,8 @@
     Object.entries(attributes).forEach(([key, value]) => element.setAttribute(key, value));
     return element;
   };
-  const clamp = value => Math.min(1, Math.max(0, value));
 
-  fetch(fallback.src).then(response => {
+  fetch('assets/oxford/discovery-aligned.svg?v=release-20261221', { cache: 'no-store' }).then(response => {
     if (!response.ok) throw new Error('Figure unavailable');
     return response.text();
   }).then(source => {
@@ -48,9 +47,56 @@
     svg.setAttribute('aria-labelledby', ids.get('discovery-title'));
     svg.setAttribute('aria-describedby', ids.get('discovery-description'));
     svg.querySelector('desc').textContent = 'A moving density landscape: known data at its peak, exploration toward new candidates, and experimental feedback. Drag a candidate to pull its region; release it to return. This is a conceptual illustration, not a scientific simulation.';
-    // Reduce visual noise without moving the observed sample cloud.
-    [...samples.children].forEach((point, index) => { if (index % 3 === 1) point.style.display = 'none'; });
+    // Keep the observed sample positions fixed, with a more legible visual weight.
+    [...samples.children].forEach((point, index) => {
+      if (index % 3 === 1) point.style.display = 'none';
+      point.setAttribute('r', '2.75');
+      point.setAttribute('opacity', point.getAttribute('fill') === '#f4f6fc' ? '.9' : '.8');
+    });
+    samples.classList.add('discovery-data');
+    svg.querySelectorAll('text').forEach(label => {
+      label.classList.add('discovery-label');
+      label.setAttribute('font-family', 'Inter, Arial, sans-serif');
+      label.textContent = label.textContent.toUpperCase();
+    });
+    [...svg.querySelectorAll('text')].find(label => label.textContent === 'NEW CANDIDATES').setAttribute('x', '480');
+    svg.querySelector('text[text-anchor="middle"]').setAttribute('y', '600');
+    leaders.forEach(leader => leader.classList.add('discovery-leader'));
+    [...paths, ...underlays].forEach(path => path.remove());
+    // Shared open arrowheads keep the outward and return routes in one family.
+    svg.querySelectorAll('marker').forEach(marker => {
+      const feedbackMarker = marker.id.includes('feedback');
+      marker.setAttribute('viewBox', '0 0 12 12');
+      marker.setAttribute('markerUnits', 'userSpaceOnUse');
+      marker.setAttribute('markerWidth', '12');
+      marker.setAttribute('markerHeight', '12');
+      marker.setAttribute('refX', '9');
+      marker.setAttribute('refY', '6');
+      marker.setAttribute('orient', 'auto');
+      marker.replaceChildren(node('path', {
+        d: 'M3 2L9 6L3 10', fill: 'none', stroke: feedbackMarker ? '#304b88' : '#6548c7',
+        'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+        'stroke-dasharray': 'none', 'stroke-dashoffset': '0'
+      }));
+    });
     feedback.classList.add('discovery-feedback');
+    const feedbackPoints = feedback.getAttribute('d').match(/-?\d*\.?\d+/g).map(Number);
+    function feedbackCurve(dx = 0, dy = 0) {
+      const points = [0, 2, 4, 6].map(i => ({ x: feedbackPoints[i], y: feedbackPoints[i + 1] }));
+      points[0].x += dx; points[0].y += dy;
+      const lerp = (a, b) => ({ x: a.x + (b.x - a.x) * .96, y: a.y + (b.y - a.y) * .96 });
+      const a = lerp(points[0], points[1]), b = lerp(points[1], points[2]), c = lerp(points[2], points[3]);
+      const d = lerp(a, b), e = lerp(b, c), f = lerp(d, e);
+      const xy = point => `${point.x.toFixed(3)} ${point.y.toFixed(3)}`;
+      return { body: `M${xy(points[0])}C${xy(a)} ${xy(d)} ${xy(f)}`, tip: `M${xy(f)}C${xy(e)} ${xy(c)} ${xy(points[3])}` };
+    }
+    // The last part of the feedback curve and its head are a fixed, solid path.
+    const feedbackTerminal = node('path', {
+      class: 'discovery-feedback-terminal', d: feedbackCurve().tip,
+      'marker-end': feedback.getAttribute('marker-end')
+    });
+    feedback.removeAttribute('marker-end');
+    feedback.after(feedbackTerminal);
     const field = window.GenDiscField.create(svg);
     const scene = document.createElement('div');
     scene.className = 'discovery-scene';
@@ -60,75 +106,44 @@
     instructions.textContent = 'Drag a discovery point to pull its landscape. It returns when released. Arrow keys pull a focused point; Enter nudges it. Escape releases a drag. Motion follows your reduced-motion preference.';
     scene.append(svg, instructions);
 
-    // Only two pale outer contours reach behind the title, fading before the metadata.
-    const atmosphere = node('g', { class: 'discovery-atmosphere', 'aria-hidden': 'true', 'pointer-events': 'none', mask: 'url(#gd-atmosphere-mask)' });
-    const expanded = node('g', { transform: 'translate(236 348) scale(3.45 1.7) translate(-236 -348)' });
-    const outerPaths = [...field.group.querySelectorAll('path')].filter(path => path.style.display !== 'none').slice(0, 2);
-    const echoes = outerPaths.map((path, i) => {
-      const echo = node('path', { d: path.getAttribute('d'), fill: i ? '#ae9ce8' : '#c9e6ef', 'fill-opacity': i ? '.065' : '.17', stroke: i ? '#ae9ce8' : '#c9e6ef', 'stroke-opacity': '.3', 'stroke-width': '.65' });
-      expanded.append(echo);
-      return echo;
-    });
-    const fade = node('linearGradient', { id: 'gd-atmosphere-fade', gradientUnits: 'userSpaceOnUse', x1: 0, y1: 65, x2: 0, y2: 445 });
-    [['0','0'],['.3','1'],['.66','1'],['1','0']].forEach(([offset, opacity]) => fade.append(node('stop', { offset, 'stop-color': 'white', 'stop-opacity': opacity })));
-    const mask = node('mask', { id: 'gd-atmosphere-mask', maskUnits: 'userSpaceOnUse', x: -1000, y: -300, width: 2400, height: 1200 });
-    mask.append(node('rect', { x: -1000, y: -300, width: 2400, height: 1200, fill: 'url(#gd-atmosphere-fade)' }));
-    svg.querySelector('defs').append(fade, mask);
-    atmosphere.append(expanded);
-    svg.insertBefore(atmosphere, field.group);
-    const flow = node('g', { class: 'discovery-flow', 'aria-hidden': 'true', 'pointer-events': 'none' });
-    svg.insertBefore(flow, rings[0].parentNode);
+    // True enclosing outlines keep the upper lobe nested while reaching behind the title.
+    const backdrop = window.GenDiscBackdrop.create(svg, field.group);
     const routes = anchors.map((anchor, index) => {
-      const path = paths[index];
-      path.classList.add('discovery-route');
       const button = document.createElement('button');
       button.className = 'discovery-target'; button.type = 'button';
       button.setAttribute('aria-label', `${names[index]}: drag to explore`);
       button.setAttribute('aria-describedby', instructions.id);
       scene.append(button);
-      const beads = [0, 1, 2].map(i => {
-        const bead = node('circle', { class: 'discovery-bead', r: 4.6 - i * .8, opacity: 0 });
-        flow.append(bead); return bead;
-      });
       rings[index].classList.add('discovery-candidate-ring');
       cores[index].classList.add('discovery-candidate-core');
-      return { ...anchor, path, points: path.getAttribute('d').match(/-?\d*\.?\d+/g).map(Number), underlay: underlays[index], ring: rings[index], core: cores[index], button, beads, length: 0 };
+      return { ...anchor, ring: rings[index], core: cores[index], button };
     });
 
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    let raf = 0, last = 0, time = 0, visible = true, lastEcho = -Infinity;
-    let focusIndex = null, dragging = null, suppressedClick = null, pull = null, pointer = null, pointerTarget = null, heldKey = null;
+    let raf = 0, last = 0, time = 0, visible = true;
+    let focusIndex = null, dragging = null, suppressedClick = null, pull = null, pointer = null, pointerTarget = null, heldKey = null, returnMotion = null;
 
     function place(index, dx = 0, dy = 0) {
-      const route = routes[index], p = route.points;
+      const route = routes[index];
       route.button.style.left = `${(route.x + dx) / W * 100}%`;
       route.button.style.top = `${(route.y + dy) / H * 100}%`;
       [route.ring, route.core].forEach(item => { item.setAttribute('cx', route.x + dx); item.setAttribute('cy', route.y + dy); });
-      const d = `M${p[0]} ${p[1]}C${p[2]} ${p[3]} ${p[4] + dx} ${p[5] + dy} ${p[6] + dx} ${p[7] + dy}`;
-      [route.path, route.underlay].forEach(item => item.setAttribute('d', d));
-      route.length = route.path.getTotalLength();
       if (index === 0) leaders[1].setAttribute('d', `M519 84 ${route.x + dx + 14} ${route.y + dy - 11}`);
       if (index === 1) leaders[2].setAttribute('d', `M622 88 ${route.x + dx - 5} ${route.y + dy - 18}`);
-      if (index === 2) feedback.setAttribute('d', `M${route.x + dx - 1} ${route.y + dy + 19}C537 567 267 603 184 489`);
+      if (index === 2) {
+        feedback.setAttribute('d', feedbackCurve(dx, dy).body);
+        // Anchor the dash pattern at the solid tip; no autonomous dash motion.
+        feedback.setAttribute('stroke-dashoffset', ((5 - feedback.getTotalLength() % 13 + 13) % 13).toFixed(3));
+      }
     }
     function focus(index) {
       focusIndex = index;
-      routes.forEach((route, i) => { route.ring.classList.toggle('is-engaged', i === index); route.ring.setAttribute('r', i === index ? '15' : '12'); });
+      routes.forEach((route, i) => { route.ring.classList.toggle('is-engaged', i === index); route.ring.setAttribute('r', i === index ? '14' : '12'); });
     }
     function render() {
       const still = reduced.matches;
       field.update(time, { focusIndex, pointer, pull, energy: dragging ? 1 : .5, reduced: still });
-      if (time - lastEcho >= .065 || still || dragging) {
-        outerPaths.forEach((path, i) => echoes[i].setAttribute('d', path.getAttribute('d'))); lastEcho = time;
-      }
-      routes.forEach((route, index) => route.beads.forEach((bead, i) => {
-        if (still) { bead.setAttribute('opacity', 0); return; }
-        const progress = ((time / 5.3 - index * .13 - i * .065) % 1 + 1) % 1;
-        const point = route.path.getPointAtLength(progress * route.length);
-        bead.setAttribute('cx', point.x); bead.setAttribute('cy', point.y);
-        bead.setAttribute('opacity', Math.min(clamp(progress / .1), clamp((1 - progress) / .16)) * (1 - i * .22));
-      }));
-      feedback.setAttribute('stroke-dashoffset', still ? 0 : -time * 7);
+      backdrop.update(time, { pull, reduced: still });
     }
     function stop() { cancelAnimationFrame(raf); raf = 0; last = 0; }
     function wake() { if (!raf && visible && !document.hidden && (!reduced.matches || dragging || pull || pointerTarget)) raf = requestAnimationFrame(tick); }
@@ -143,9 +158,12 @@
         pointer.x += (pointerTarget.x - pointer.x) * k; pointer.y += (pointerTarget.y - pointer.y) * k;
       } else pointer = null;
       if (pull && !dragging && heldKey === null) {
-        const decay = reduced.matches ? 0 : Math.exp(-dt * 5.6);
-        pull.dx *= decay; pull.dy *= decay;
-        if (Math.hypot(pull.dx, pull.dy) < .06) { place(pull.index); pull = null; }
+        // A critically damped release starts gently and settles without bouncing.
+        if (!returnMotion) returnMotion = { ...pull, start: time };
+        const elapsed = Math.max(0, time - returnMotion.start), spring = 9.6;
+        const decay = reduced.matches ? 0 : (1 + spring * elapsed) * Math.exp(-spring * elapsed);
+        pull.dx = returnMotion.dx * decay; pull.dy = returnMotion.dy * decay;
+        if (Math.hypot(pull.dx, pull.dy) < .06) { place(pull.index); pull = null; returnMotion = null; }
         else place(pull.index, pull.dx, pull.dy);
       }
       render();
@@ -161,14 +179,17 @@
       if (routes[capture.index].button.hasPointerCapture(capture.id)) routes[capture.index].button.releasePointerCapture(capture.id);
       if (capture.moved) suppressedClick = capture.index;
       if (!routes[capture.index].button.matches(':hover, :focus-visible')) focus(null);
-      if (reduced.matches && pull) { place(pull.index); pull = null; render(); }
+      returnMotion = pull ? { ...pull, start: time } : null;
+      if (reduced.matches && pull) { place(pull.index); pull = null; returnMotion = null; render(); }
       wake();
     }
     function setPull(index, dx, dy) {
       if (pull && pull.index !== index) place(pull.index);
       const length = Math.hypot(dx / 48, dy / 38);
       if (length > 1) { dx /= length; dy /= length; }
-      pull = { index, dx, dy }; place(index, dx, dy); render(); wake();
+      pull = { index, dx, dy };
+      returnMotion = !dragging && heldKey === null ? { ...pull, start: time } : null;
+      place(index, dx, dy); render(); wake();
     }
     scene.addEventListener('pointermove', event => { if (event.pointerType !== 'touch') { pointerTarget = scenePoint(event); wake(); } });
     scene.addEventListener('pointerleave', () => { pointerTarget = null; if (!dragging) focus(null); });
@@ -186,6 +207,7 @@
       route.button.addEventListener('pointerdown', event => {
         if (event.button !== 0 || !event.isPrimary || dragging) return;
         suppressedClick = null;
+        returnMotion = null;
         if (pull && pull.index !== index) { place(pull.index); pull = null; }
         dragging = { index, id: event.pointerId, origin: scenePoint(event), offset: pull ? { x: pull.dx, y: pull.dy } : { x: 0, y: 0 }, moved: false };
         route.button.setPointerCapture(event.pointerId); figure.classList.add('is-dragging'); focus(index); wake();
@@ -219,7 +241,7 @@
     document.addEventListener('keydown', event => { if (event.key === 'Escape' && dragging) { event.preventDefault(); release(); } });
     reduced.addEventListener('change', () => {
       stop(); if (pull && !dragging) { place(pull.index); pull = null; }
-      pointer = pointerTarget = null; heldKey = null; render(); wake();
+      pointer = pointerTarget = null; heldKey = null; returnMotion = null; render(); wake();
     });
     document.addEventListener('visibilitychange', () => document.hidden ? stop() : wake());
     window.addEventListener('pagehide', stop);

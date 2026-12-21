@@ -11,6 +11,13 @@
   const CANDIDATES = [{ x: 463, y: 130 }, { x: 648, y: 244 }, { x: 580, y: 454 }];
   const VIOLET = [101, 72, 199];
   const ICE = [201, 230, 239];
+  const PALETTE = {
+    0: '#E6F1F6',
+    2: '#CEDFEF',
+    4: '#BDBCE7',
+    7: '#9477D2',
+    9: '#6548C7'
+  };
   const NUMBER = /[-+]?(?:\d*\.)?\d+(?:[eE][-+]?\d+)?/g;
   const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
   const smooth = value => { const t = clamp(value); return t * t * (3 - 2 * t); };
@@ -23,9 +30,9 @@
 
     const paths = [...group.children].filter(node => node.tagName.toLowerCase() === 'path');
     const levels = [...new Set(paths.map(path => path.getAttribute('fill')))];
-    // Six authored levels retain the silhouette, three discovery lobes and
-    // deepest data basin, giving the moving landscape a quieter graphic shape.
-    const visibleLevels = new Set([0, 2, 4, 5, 7, 9]);
+    // Five bands keep the data basin and three discovery lobes legible.
+    // Cool blue occupies the open landscape; violet concentrates in the core.
+    const visibleLevels = new Set(Object.keys(PALETTE).map(Number));
     const originals = paths.map(path => ({
       path,
       d: path.getAttribute('d'),
@@ -37,6 +44,13 @@
     }));
     originals.forEach(original => {
       if (!visibleLevels.has(original.levelIndex)) original.path.style.display = 'none';
+      else {
+        original.fill = PALETTE[original.levelIndex];
+        original.stroke = 'none';
+        original.path.setAttribute('fill', original.fill);
+        original.path.setAttribute('stroke', original.stroke);
+        original.path.setAttribute('stroke-width', '0');
+      }
     });
 
     const contours = originals.filter(original => visibleLevels.has(original.levelIndex)).map(original => {
@@ -79,7 +93,7 @@
       });
       return {
         ...original, points, parts: new Array(points.length + 1),
-        colour: rgb(original.fill), line: rgb(original.stroke),
+        colour: rgb(original.fill),
         level: levels.indexOf(original.fill) / Math.max(1, levels.length - 1)
       };
     });
@@ -147,9 +161,9 @@
       const entry = smooth(time / 1.8);
       const energy = clamp(Number.isFinite(state.energy) ? state.energy : .65);
       const amplitude = entry * (0.9 + energy * .25);
-      const wave = time * Math.PI * 2 / 13.5;
+      const wave = time * Math.PI * 2 / 12;
       const sin = Math.sin(wave), cos = Math.cos(wave);
-      const breath = Math.sin(wave * .75 - .5);
+      const breath = Math.sin(wave - .5);
       const directionX = clamp((pointer.x - CORE.x) / 300, -1, 1) * pointer.amount;
       const directionY = clamp((pointer.y - CORE.y) / 250, -1, 1) * pointer.amount;
 
@@ -159,8 +173,8 @@
           const p = points[i];
           // Broad breathing, a slow travelling wave and a very small twist.
           // No independent per-band transforms: this is one continuous map.
-          const radial = 12 * breath + 9 * (p.waveA * cos - p.waveB * sin);
-          const tangential = 7 * (p.waveB * cos + p.waveA * sin);
+          const radial = 18 * breath + 10 * (p.waveA * cos - p.waveB * sin);
+          const tangential = 3 * (p.waveB * cos + p.waveA * sin);
           const focusPull = p.lobes[0] * focus[0] + p.lobes[1] * focus[1] + p.lobes[2] * focus[2];
           const force = p.anchor * amplitude;
           // Parent moves the candidate marker and arrow by the same pull.
@@ -176,12 +190,10 @@
 
         // A broad, unhurried contour wave keeps the movement legible without
         // glows, gradients, blinking or a detached decorative overlay.
-        const colourWave = .5 + .5 * Math.sin(wave * 1.5 - contour.level * 5.5);
+        const colourWave = .5 + .5 * Math.sin(wave - contour.level * 2);
         const emphasis = colourWave ** 3 * entry;
-        const lightness = contour.level < .55 ? .065 : .045;
+        const lightness = contour.level < .55 ? .018 : .012;
         contour.path.setAttribute('fill', mix(contour.colour, contour.level < .55 ? VIOLET : ICE, emphasis * lightness));
-        contour.path.setAttribute('stroke', mix(contour.line, VIOLET, emphasis * .33));
-        contour.path.setAttribute('stroke-width', (.7 + emphasis * .65).toFixed(2));
       });
     }
 

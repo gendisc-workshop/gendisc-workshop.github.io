@@ -22,26 +22,31 @@
   <meta name="twitter:image:alt" content="GenDisc · ICLR 2027. Principles of Generative Discovery in the Sciences. San Francisco, April 29 or 30, 2027.">
   <title>GenDisc · ICLR 2027 Workshop</title>
   <link rel="canonical" href="https://gendisc-workshop.github.io/">
-  <link rel="icon" href="assets/oxford/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="assets/oxford/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="favicon.ico?v=20261221" sizes="32x32">
+  <link rel="icon" href="assets/oxford/favicon-32.png?v=20261221" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/oxford/favicon.svg?v=20261221" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="assets/oxford/apple-touch-icon.png" sizes="180x180">
   <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="styles-oxford.css">
+  <link rel="stylesheet" href="styles.css?v=release-20261221">
+  <link rel="stylesheet" href="styles-oxford.css?v=release-20261221">
   <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles-title.css">
-  <link rel="stylesheet" href="discovery-landscape.css">
-  <script src="site-config.js" defer></script>
-  <script src="site.js" defer></script>
-  <script src="discovery-field.js" defer></script>
-  <script src="discovery-landscape.js" defer></script>
+  <link rel="stylesheet" href="styles-title.css?v=release-20261221">
+  <link rel="stylesheet" href="discovery-landscape.css?v=release-20261221">
+  <link rel="stylesheet" href="styles-refinement.css?v=release-20261221">
+  <script src="site-config.js?v=release-20261221" defer></script>
+  <script src="site.js?v=release-20261221" defer></script>
+  <script src="discovery-field.js?v=release-20261221" defer></script>
+  <script src="discovery-backdrop.js?v=release-20261221" defer></script>
+  <script src="discovery-landscape.js?v=release-20261221" defer></script>
+  <script src="site-refinement.js?v=release-20261221" defer></script>
 </head>
 <body class="theme-oxford">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header"><div class="container header-inner">
     <a class="wordmark" href="#main" aria-label="GenDisc home"><img src="assets/oxford/favicon.svg" width="44" height="44" alt=""><span class="wordmark-name">GenDisc</span></a>
-    <nav aria-label="Main navigation"><a href="#dates">Dates</a><a href="#about">About</a><a href="#speakers">Speakers</a><a href="#participate">Call for papers</a><a href="#panel">Panel</a><a href="#programme">Programme</a><a href="#organisers">Organisers</a><a href="#community">Community</a></nav>
+    <button class="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" hidden><span>Menu</span><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg></button>
+    <nav id="primary-navigation" aria-label="Main navigation"><a href="#dates">Dates</a><a href="#about">About</a><a href="#speakers">Speakers</a><a href="#participate">Call for papers</a><a href="#panel">Panel</a><a href="#programme">Programme</a><a href="#organisers">Organisers</a><a href="#community">Community</a></nav>
   </div></header>
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
@@ -50,7 +55,7 @@
         <h1 id="hero-title"><span class="hero-heading-label"><span class="small-line" aria-hidden="true"></span>GenDisc · ICLR 2027 Workshop</span><span class="hero-title-line">Principles of</span> <em>Generative Discovery</em> <span class="hero-title-line">in the Sciences</span></h1>
         <p class="hero-location">San Francisco, California <span aria-hidden="true">·</span> <span class="hero-event-date">April 29 or 30, 2027</span></p>
         <div class="hero-actions"><a class="button" href="#participate">Call for papers <span aria-hidden="true">→</span></a><a class="button button-secondary" href="#community" data-slack-link><img src="assets/slack.svg" width="20" height="20" alt="" aria-hidden="true">Join the GenDisc community</a></div>
-      </div><figure class="hero-figure"><img src="assets/oxford/discovery-aligned.svg" width="760" height="620" alt="Generative models explore beyond known data to propose new candidates. Experiments evaluate selected candidates and provide feedback for further generation."></figure></div>
+      </div><figure class="hero-figure"><img src="assets/oxford/discovery-study.svg?v=release-20261221" width="760" height="620" alt="Generative models explore beyond known data to propose new candidates. Experiments evaluate selected candidates and provide feedback for further generation."></figure></div>
     </section>
     <section class="dates-section" id="dates" aria-label="Workshop dates"><div class="container">
       <dl class="important-dates">
@@ -60,15 +65,16 @@
         <div><dt>Workshop</dt><dd>April 29 or 30, 2027</dd></div>
       </dl>
     </div></section>
-    <section class="section container about-section" id="about" aria-labelledby="about-title">
+    <section class="about-section" id="about" aria-labelledby="about-title"><div class="container section about-grid">
       <h2 id="about-title">Workshop scope</h2>
       <div class="about-body">
-        <p>Generative discovery is an emerging area of machine learning at the intersection of generative modelling, sequential decision-making, and optimisation. Matching known data does not determine how to explore promising regions, adapt from feedback, or choose informative experiments.</p>
+        <p>Generative models are increasingly used not to reproduce data, but to discover: new molecules, materials, proteins, catalysts, devices, and hypotheses. These advances draw on several research communities, including generative modelling, black-box optimisation, reinforcement learning, Bayesian optimisation, active learning, and the experimental sciences.</p>
+        <p>Crucially, a generative model is not itself a discovery system: matching the distribution of known structures and sampling from it does not determine how to explore promising regions, adapt from feedback, or choose informative experiments. Valuable designs may lie beyond a model’s current reach, while their validity and utility may only be revealed through uncertain and costly feedback.</p>
         <p class="research-question">How should generative models explore, adapt, and learn from experiments to enable discovery in the experimental sciences?</p>
-        <p>GenDisc focuses on foundational and methodological questions, using applications in experimental sciences to test assumptions and expose algorithmic limitations.</p>
+        <p>GenDisc brings these communities together to examine how practical scientific constraints should shape the objectives and algorithms of generative discovery, connecting mathematical formalisation, scalable methods, and experimental validation.</p>
       </div>
-    </section>
-    <section class="section container" id="speakers" aria-labelledby="speakers-title">
+    </div></section>
+    <section class="speakers-section" id="speakers" aria-labelledby="speakers-title"><div class="container section">
       <div class="section-top"><h2 id="speakers-title">Invited speakers</h2></div>
       <div class="speaker-grid">
         <article class="speaker" data-person="stefano-ermon">
@@ -100,7 +106,7 @@
           <p class="research-summary">Professor studying generalisation and deep learning, with probabilistic methods for uncertainty representation, data selection and scientific discovery.</p>
         </article>
       </div>
-    </section>
+    </div></section>
     <section class="participate-section" id="participate" aria-labelledby="participate-title"><div class="container section">
       <div class="section-top"><h2 id="participate-title">Call for papers</h2><a class="status-label" href="#dates">Deadline · February 1, 2027, 23:59 <abbr title="Anywhere on Earth">AoE</abbr> (UTC−12)</a></div>
       <p class="cfp-intro">We welcome work on the foundations, methods, and computational or experimental validation of generative discovery.</p>
@@ -169,7 +175,7 @@
         <div><h3>Moderator</h3><p><a href="https://www.riccardodesanti.com/">Riccardo De Santi</a></p></div>
       </div>
     </div></section>
-    <section class="section container" id="programme" aria-labelledby="programme-title">
+    <section class="programme-section" id="programme" aria-labelledby="programme-title"><div class="container section">
       <div class="section-top"><h2 id="programme-title">Programme</h2><p class="section-intro">Programme and timings are tentative.</p></div>
       <div class="programme-highlights"><div><strong>7</strong><span>Invited talks</span></div><div><strong>9</strong><span>Contributed talks</span></div><div><strong>2</strong><span>Poster sessions</span></div><div><strong>1</strong><span>Cross-disciplinary panel</span></div></div>
       <div class="schedule-scroll" role="region" aria-label="Tentative programme table, San Francisco local time" tabindex="0"><table><thead><tr><th scope="col">Time</th><th scope="col">Session</th><th scope="col">Details</th></tr></thead><tbody>
@@ -192,7 +198,7 @@
         <tr><th scope="row">17:15–17:25</th><td>Community synthesis</td><td>Open problems and shared validation requirements</td></tr>
         <tr><th scope="row">17:25–17:40</th><td>Closing remarks &amp; awards</td><td>Three best paper awards, one per theme</td></tr>
       </tbody></table></div>
-    </section>
+    </div></section>
     <section class="organisers-section" id="organisers" aria-labelledby="organisers-title"><div class="container section"><div class="section-top"><h2 id="organisers-title">Organisers</h2></div><div class="organiser-grid">
       <div class="organiser" data-person="riccardo-de-santi">
           <a class="person-link" href="https://www.riccardodesanti.com/"><span class="portrait-frame"><img class="person-photo" src="assets/people/riccardo-de-santi.jpg" alt="" width="168" height="168" loading="lazy" decoding="async"></span><div class="person-heading"><h3>Riccardo De Santi</h3><p class="affiliation">ETH Zurich</p></div></a>
