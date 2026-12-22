@@ -22,9 +22,9 @@ Edit **`site-config.js`**:
 
 - `slackInviteUrl`: the single source for both “Join the community” buttons.
   Replace this value when renewing the invitation.
-- `openReviewSubmissionUrl`: leave empty until the workshop submission portal is
-  ready. Adding its HTTPS URL automatically displays the prominent submission
-  button and replaces the “Submission link coming soon” message.
+- `openReviewSubmissionUrl`: the public GenDisc submission page on OpenReview.
+  Its HTTPS URL displays the prominent submission button. Leaving this setting
+  empty instead displays “Submission link coming soon”.
 
 `site.js` applies these settings. There is no build step or runtime dependency.
 With JavaScript disabled, all content and navigation remain available; the hero
@@ -57,6 +57,14 @@ an email request instead. The workshop email is `gendisc.workshop@gmail.com`.
 - `assets/oxford/social-preview.png`: 1200 × 630 social card for Open Graph and X.
   View at <http://localhost:8000/assets/oxford/social-preview.png>.
 - `assets/fonts/`: local font files and their open-font licences.
+- `templates/gendisc-iclr2027/`: workshop LaTeX sources and compiled `main.pdf`.
+  The flat package uses `gendisc_iclr2027.sty`, `gendisc_iclr2027.bst`, and
+  `references.bib`. Only the running headers change the official ICLR appearance;
+  package names and internal helpers use the GenDisc identity. Unmodified
+  dependencies retain their original names and attribution.
+- `assets/templates/gendisc-iclr2027-template.zip`: downloadable template bundle.
+  Compile `main.tex` with `latexmk -pdf`; uncomment `\gendiscfinalcopy` for accepted papers.
+- `templates/TEMPLATE-REVIEW.md`: comparison with five ICLR 2026 workshop packages.
 - `assets/people/sources.json`: portrait provenance and profile check dates.
 - `tools/render_social_assets.py`: optional asset export script (Pillow and macOS
   Arial/Georgia fonts required). It is not needed to serve the site.
@@ -77,13 +85,10 @@ is excluded from Git. The earlier published design is also retained in Git histo
 
 ## Upcoming content updates
 
-1. Add the workshop OpenReview submission URL when it is ready.
-2. Replace the two possible workshop dates with the assigned day once confirmed;
+1. Replace the two possible workshop dates with the assigned day once confirmed;
    update the hero, dates, metadata and social asset together.
-3. Confirm the workshop room and final programme. Timings are currently labelled
+2. Confirm the workshop room and final programme. Timings are currently labelled
    tentative and shown in San Francisco local time (PDT, UTC−7).
-4. If a GenDisc-specific template becomes available, replace both template links.
-   The current links point directly to the verified official ICLR 2027 ZIP.
 
 ## Historical launch checks · 19 December 2026
 

@@ -74,6 +74,30 @@ a { transition: color 160ms ease; }
 .contact-details a { color: var(--royal); font-weight: 500; }
 abbr[title] { text-decoration: none; border: 0; cursor: help; }
 
+/* A distinct submission band, with one primary action and a clear template download. */
+.submission-callout {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+  gap: 24px 32px; padding: 26px 28px;
+  background: #EEEBFA; border: 1px solid #B8A3E5; border-left: 4px solid var(--violet);
+}
+.submission-copy { min-width: 0; }
+.submission-callout p { margin: 0; color: var(--ink); font-size: 15px; line-height: 1.65; }
+.submission-callout strong { font-weight: 600; }
+.submission-actions { display: flex; align-items: center; gap: 12px; }
+.submission-actions .button { min-height: 48px; gap: 16px; white-space: nowrap; }
+.submission-callout .submission-primary { background: var(--violet); border-color: var(--violet); color: var(--paper); }
+.submission-callout .submission-primary:hover { background: #5337B2; border-color: #5337B2; }
+.submission-callout .submission-template { background: #FDFEFF; border: 1px solid #A28BCF; color: var(--ink); }
+.submission-callout .submission-template:hover { background: #E5DFF5; border-color: var(--violet); color: var(--ink); }
+@media (max-width: 1000px) {
+  .submission-callout { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+}
+@media (max-width: 640px) {
+  .submission-callout { padding: 22px 18px; }
+  .submission-actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .submission-actions .button { width: 100%; justify-content: space-between; padding-inline: 16px; gap: 12px; }
+}
+
 /* Three equal topic panels: readable content, not fake navigation cards. */
 .theme-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
 .theme {
